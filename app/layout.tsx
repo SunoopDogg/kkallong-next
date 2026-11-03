@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 
 import { cn } from "@/src/6shared/lib/utils";
 
 import "@/src/1app/styles/globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const pretendard = localFont({
+  src: "../public/fonts/PretendardVariable.woff2",
+  variable: "--font-sans",
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,12 +20,6 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
-
-const pretendardFont = localFont({
-  src: "../public/fonts/PretendardVariable.woff2",
-  display: "swap",
-  variable: "--font-pretendard",
 });
 
 export const metadata: Metadata = {
@@ -35,19 +32,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={cn(
-        "h-full antialiased",
-        pretendardFont.variable,
+        "h-full",
+        "antialiased",
         geistSans.variable,
         geistMono.variable,
         "font-sans",
-        inter.variable,
+        pretendard.variable,
       )}
     >
-      <body
-        className={cn("flex min-h-full flex-col", pretendardFont.className)}
-      >
-        {children}
-      </body>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }
