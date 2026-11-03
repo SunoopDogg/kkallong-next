@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import localFont from "next/font/local";
 
-import "@/src/1app/styles/globals.css";
 import { cn } from "@/src/6shared/lib/utils";
+
+import "@/src/1app/styles/globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
