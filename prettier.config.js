@@ -1,6 +1,4 @@
 module.exports = {
-  printWidth: 80,
-  trailingComma: "all",
-  semi: true,
+  tailwindStylesheet: "./src/1app/styles/globals.css",
   plugins: [require.resolve("prettier-plugin-tailwindcss")],
 };
